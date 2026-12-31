@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Year 2027 Countdown ✨</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <canvas id="canvas"></canvas>
+
+  <button id="sound-toggle" class="sound-btn" onclick="toggleSound()" aria-label="Toggle fireworks audio">
+    🔊 Fireworks Audio: ON
+  </button>
+
+  <main class="container">
+    <!-- STEP 1: Role Selection -->
+    <section id="screen-role" class="card">
+      <h1>Welcome to 2027 ✨</h1>
+      <p class="subtitle">Before we enter the countdown, choose who is opening this tonight:</p>
+      <div class="choice-grid">
+        <button class="btn-gf" onclick="selectRole('gf')">💜 My Girlfriend (Jeanah)</button>
+        <button class="btn-family" onclick="selectRole('family')">🏡 My Family</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: Verification -->
+    <section id="screen-verify" class="card hidden">
+      <h1 id="verify-title">Quick Verification</h1>
+      <p id="verify-subtitle" class="subtitle"></p>
+      <div class="input-group">
+        <input id="verify-input" type="password" placeholder="Enter your birth year..." />
+        <div id="verify-error" class="error-msg"></div>
+        <button id="verify-btn" class="btn-gf" style="width: 100%;" onclick="verifyAccess()">Unlock Countdown</button>
+      </div>
+      <div class="actions-row">
+        <button class="btn-ghost" onclick="goBackFromVerify()">← Back</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: Live Countdown -->
+    <section id="screen-countdown" class="card hidden">
+      <h1 id="countdown-title">Counting Down to 2027</h1>
+      <p class="subtitle">January 1, 2027 • 12:00 AM</p>
+
+      <div class="timer-grid">
+        <div class="time-box">
+          <span id="days" class="time-value">00</span>
+          <span class="time-label">Days</span>
+        </div>
+        <div class="time-box">
+          <span id="hours" class="time-value">00</span>
+          <span class="time-label">Hours</span>
+        </div>
+        <div class="time-box">
+          <span id="minutes" class="time-value">00</span>
+          <span class="time-label">Minutes</span>
+        </div>
+        <div class="time-box">
+          <span id="seconds" class="time-value">00</span>
+          <span class="time-label">Seconds</span>
+        </div>
+      </div>
+
+      <p id="preview-lock-note" class="lock-note">
+        🔒 Wait until the countdown is done to unlock the celebration preview.
+      </p>
+
+      <div class="actions-row">
+        <button id="preview-btn" class="btn-preview hidden" onclick="openCelebrationModal(true)">
+          🎆 Open Celebration Preview
+        </button>
+        <button class="btn-ghost" onclick="goHome()">← Switch Role</button>
+      </div>
+    </section>
+
+    <!-- STEP 4: Post-Countdown Stage -->
+    <section id="screen-stage" class="card hidden">
+      <h1 id="stage-title">2027 Finale Live 🎆</h1>
+      <p id="stage-subtitle" class="subtitle">
+        Fireworks are still lighting up the sky. Re-open your message anytime.
+      </p>
+      <div class="actions-row">
+        <button id="reopen-btn" class="btn-gf" onclick="openCelebrationModal(true)">
+          💌 Read Message Again
+        </button>
+        <button class="btn-ghost" onclick="goHome()">← Switch Role</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- POP-UP MODAL AT MIDNIGHT / PREVIEW -->
+  <div id="celebration-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modal-card" class="modal-card">
+      <span class="modal-badge">✨ Midnight Surprise ✨</span>
+      <h2 id="msg-title">Happy New Year 2027! 🎆</h2>
+      <p id="msg-body" class="message-body"></p>
+      <div class="actions-row">
+        <button class="btn-ghost" onclick="burstFinaleNow()">🎇 Extra Burst</button>
+        <button class="btn-close" onclick="closeCelebrationModal()">Keep Watching Fireworks</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
